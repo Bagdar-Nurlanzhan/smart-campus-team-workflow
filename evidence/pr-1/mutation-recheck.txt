@@ -1,0 +1,4 @@
+Mutation re-check after strengthening the tests (scratch copy):
+T1 mutation (message becomes '${minutes} 120 too long'): 3 failed, 15 passed (18)
+T2 mutation (hard-coded 121): 1 failed, 17 passed (18)
+Before: both mutations left 17/17 passing.

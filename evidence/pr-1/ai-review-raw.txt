@@ -1,0 +1,16 @@
+AI review of PR (branch fix/duration-feedback vs main), 3 simulated roles in one read-only Claude Code Explore agent, 2026-12-03.
+The agent only read files (it ran no tests or code). Its report, unedited except for line wrapping:
+
+DECISION IMPACT: From reading, the diff changes NO booking decision or data (only message() text for INVALID_DURATION when end-start > 120).
+1. SECURITY: no real findings. Message embeds only a number computed from a parsed value; main.js uses textContent; no secrets, permissions, network or storage. S1 (info): none needed; optional check with `<b>` or a 20-digit duration: expect INVALID_INPUT or OUT_OF_DAY, never the new message.
+2. PERFORMANCE: no real findings. One subtraction and one comparison on an O(1) path. P1 (info): none needed.
+3. TESTS:
+T1 (medium, duration-message.test.js:11-15) loose assertions (contains '121', '120', /too long/); would pass for "121 120 too long". Fix: exact string. Verify by mutating the template to `${minutes} 120 too long`.
+T2 (medium, :5-15) only the literal 121 at 12:00; a hard-coded "121" passes. Add 122, 150, 480, 1000 at 09:01.
+T3 (medium, whole file) no precedence tests around the new message: 121+blocked -> BLOCKED; 08:00+121 -> PAST_START; 23:00+121 -> OUT_OF_DAY with old text; 10:30+121 -> INVALID_DURATION not OVERLAP.
+T4 (low, :23-26) "does not change the bookings" nearly vacuous (ROOM is frozen); duplicates T8 in contract.test.js.
+T5 (low, :20-22) only duration 0 keeps old message; negative (-5) untested; 120 asserts only OK.
+T6 (low) no UI-level test of the visible message.
+T7 (low, docs/CONTRACT.md:36) the exact message is specified only in row 6 and in code; no test compares them; drift risk.
+T8 (info, contract.js:20-27 vs availability.js:47-49) availability.js has its own different duration reason text; two wordings for one rule; pre-existing.
+T9 (info) the new tests are a reasonable regression for Issue #2; the message-content test would fail on main (not run by the agent).
