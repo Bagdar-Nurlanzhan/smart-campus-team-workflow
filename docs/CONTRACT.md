@@ -33,7 +33,7 @@ Room A-204 · current time 09:00 · existing bookings: 10:00–11:00 · blocked 
 | 3 | duration <= 0 | INVALID_DURATION | Duration must be between 1 and 120 minutes. |
 | 4 | start + duration > 24:00 | OUT_OF_DAY | The booking must end by 24:00. |
 | 5 | start <= current time | PAST_START | Start time must be later than the current time (09:00). |
-| 6 | duration > 120 | INVALID_DURATION | Duration must be between 1 and 120 minutes. |
+| 6 | duration > 120 | INVALID_DURATION | Duration of {N} minutes is too long. The maximum is 120 minutes - enter 120 or less. |
 | 7 | start < booking end AND end > booking start | OVERLAP | Overlaps an existing booking (10:00–11:00). |
 | 8 | otherwise | OK | Available: room A-204 is free from HH:MM to HH:MM. |
 

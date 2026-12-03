@@ -1,0 +1,8 @@
+UI run after http://localhost:5601/
+D0 start 12:00 duration 0 blocked false -> Unavailable | [INVALID_DURATION] | Duration must be between 1 and 120 minutes.
+D120 start 12:00 duration 120 blocked false -> Available | [OK] | Available: room A-204 is free from 12:00 to 14:00.
+D121 start 12:00 duration 121 blocked false -> Unavailable | [INVALID_DURATION] | Duration of 121 minutes is too long. The maximum is 120 minutes - enter 120 or less.
+OVERLAP start 10:30 duration 60 blocked false -> Unavailable | [OVERLAP] | Overlaps an existing booking (10:00–11:00).
+BLOCKED start 12:00 duration 60 blocked true -> Unavailable | [BLOCKED] | Room A-204 is blocked and cannot be used.
+ADJACENT start 11:00 duration 60 blocked false -> Available | [OK] | Available: room A-204 is free from 11:00 to 12:00.
+bookings before: 10:00–11:00 | after: 10:00–11:00 | unchanged: true

@@ -1,0 +1,16 @@
+Verification of AI review findings (mutations in a scratch copy; results are observed, not assumed)
+T1 mutation: message becomes '${minutes} 120 too long' ->
+      Tests  17 passed (17)
+T2 mutation: hard-coded 121 ->
+      Tests  17 passed (17)
+control: new message disabled ->
+      Tests  1 failed | 16 passed (17)
+T3/S1 probe 12:00 121 blocked=true -> BLOCKED | Room A-204 is blocked and cannot be used.
+T3/S1 probe 08:00 121 blocked=false -> PAST_START | Start time must be later than the current time (09:00).
+T3/S1 probe 23:00 121 blocked=false -> OUT_OF_DAY | The booking must end by 24:00.
+T3/S1 probe 10:30 121 blocked=false -> INVALID_DURATION | Duration of 121 minutes is too long. The maximum is 120 minutes - enter 120 or less.
+T3/S1 probe 12:00 -5 blocked=false -> INVALID_DURATION | Duration must be between 1 and 120 minutes.
+T3/S1 probe 12:00 122 blocked=false -> INVALID_DURATION | Duration of 122 minutes is too long. The maximum is 120 minutes - enter 120 or less.
+T3/S1 probe 09:01 1000 blocked=false -> OUT_OF_DAY | The booking must end by 24:00.
+T3/S1 probe 12:00 99999999999999999999 blocked=false -> OUT_OF_DAY | The booking must end by 24:00.
+T3/S1 probe 12:00 <b> blocked=false -> INVALID_INPUT | Enter a start time as HH:MM and a duration in whole minutes.
