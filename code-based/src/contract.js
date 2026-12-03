@@ -31,7 +31,11 @@ function message(code, { start, end, room }) {
     case 'OK': return `Available: room ${room.name} is free from ${toHHMM(start)} to ${toHHMM(end)}.`
     case 'INVALID_INPUT': return 'Enter a start time as HH:MM and a duration in whole minutes.'
     case 'BLOCKED': return `Room ${room.name} is blocked and cannot be used.`
-    case 'INVALID_DURATION': return 'Duration must be between 1 and 120 minutes.'
+    case 'INVALID_DURATION': {
+      const minutes = end - start
+      if (minutes > 120) return `Duration of ${minutes} minutes is too long. The maximum is 120 minutes - enter 120 or less.`
+      return 'Duration must be between 1 and 120 minutes.'
+    }
     case 'OUT_OF_DAY': return 'The booking must end by 24:00.'
     case 'PAST_START': return `Start time must be later than the current time (${toHHMM(room.currentTime)}).`
     default: {
