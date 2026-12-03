@@ -1,0 +1,31 @@
+
+ RUN  v5.1.2 <repo>/code-based
+
+ ❯ tests/duration-message.test.js (5 tests | 1 failed) 13ms
+   ❯ duration feedback (Issue #1 and #2) (5)
+     × 121 minutes message names the entered value and the maximum 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/duration-message.test.js > duration feedback (Issue #1 and #2) > 121 minutes message names the entered value and the maximum
+AssertionError: expected 'Duration must be between 1 and 120 mi…' to contain '121'
+
+Expected: "121"
+Received: "Duration must be between 1 and 120 minutes."
+
+ ❯ tests/duration-message.test.js:13:21
+     11|   it('121 minutes message names the entered value and the maximum', ()…
+     12|     const { message } = run(121)
+     13|     expect(message).toContain('121')
+       |                     ^
+     14|     expect(message).toContain('120')
+     15|     expect(message).toMatch(/too long/i)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 16 passed (17)
+   Start at  14:14:32
+   Duration  261ms (transform 39%, import 30%, tests 19%, worker 12%)
+
